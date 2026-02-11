@@ -10,15 +10,25 @@ sudo apt-get install repo libc6-dev libssl-dev gcc rsync zip
 ```bash
 mkdir kernel
 cd kernel
-repo init -u https://github.com/NTeditor/realme_rmx3834_manifest
+repo init -u https://github.com/NTeditor/realme_rmx3834_manifest -b BRANCH
 repo sync -j $(nproc)
 ```
 
+> [!TIP]
+> Replace `BRANCH` with one of the available branches:
+>
+> | Ветка      | Описание                                             |
+> | ---------- | ---------------------------------------------------- |
+> | `main`     | Clean kernel, with build fixes                       |
+> | `ksu-next` | `main` branch, but with the latest tag KernelSU-Next |
+
 > [!IMPORTANT]
 > If you don't have `make` installed, create an alias using the command:
+>
 > ```bash
 > alias make="$(pwd)/prebuilts/build-tools/linux-x86/bin/make"
 > ```
+>
 > This will not affect the kernel compilation itself, but is required for creating the AnyKernel archive and `boot.img`.
 
 ## Building Image and Kernel Modules
