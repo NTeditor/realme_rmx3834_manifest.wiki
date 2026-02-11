@@ -40,7 +40,7 @@ BUILD_CONFIG=common/build.config.rmx3834 build/build.sh
 > [!IMPORTANT]
 > When building the `ksu-next` branch, you may encounter a hook definition error:  
 > `KernelSU-Next: No hooks were defined, please integrate manual hooks in your kernel!.`  
-> To resolve this, **manually** clean the output directory and use `SKIP_MRPROPER=1`:
+> To resolve this, manually clean the output directory and use `SKIP_MRPROPER=1`:
 >
 > ```bash
 > rm -rf out/
