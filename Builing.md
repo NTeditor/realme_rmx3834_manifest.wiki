@@ -1,0 +1,45 @@
+## Installing dependencies
+
+```bash
+sudo apt-get update
+sudo apt-get install repo libc6-dev libssl-dev gcc rsync zip
+```
+
+## Cloning repositories
+
+```bash
+mkdir kernel
+cd kernel
+repo init -u https://github.com/NTeditor/realme_rmx3834_manifest
+repo sync -j $(nproc)
+```
+
+> [!IMPORTANT]
+> If you don't have `make` installed, create an alias using the command:
+> ```bash
+> alias make="$(pwd)/prebuilts/build-tools/linux-x86/bin/make"
+> ```
+> This will not affect the kernel compilation itself, but is required for creating the AnyKernel archive and `boot.img`.
+
+## Building Image and Kernel Modules
+
+```bash
+BUILD_CONFIG=build.config.rmx3834 build/build.sh
+```
+
+> [!NOTE]
+> After assembly, the image and kernel modules will be located in `out/android12-5.4/dist/`
+
+## Creating an AnyKernel archive
+
+```bash
+cd anykernel
+make
+```
+
+## Creating boot.img
+
+```bash
+cd magiskboot
+make STOCK_BOOT=path/to/stock_boot.img
+```
