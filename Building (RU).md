@@ -16,11 +16,11 @@ repo sync -j $(nproc)
 
 > [!TIP]
 > Замените `ВЕТКА` на одну из доступных веток:
->
+
 > | Ветка      | Описание                                         |
 > | ---------- | ------------------------------------------------ |
-> | `main`     | Чистое ядро, с фиксами сборки                    |
-> | `ksu-next` | `main` ветка, но с последним тегом KernelSU-Next |
+> | `main`     | Чистое ядро с исправлениями для сборки           |
+> | `ksu-next` | Ветка `main`, но с последним тегом KernelSU-Next |
 
 > [!IMPORTANT]
 > Если у вас не установлен `make`, создайте алиас командой:
@@ -29,16 +29,26 @@ repo sync -j $(nproc)
 > alias make="$(pwd)/prebuilts/build-tools/linux-x86/bin/make"
 > ```
 >
-> Это не повлияет на саму компиляцию ядра, но необходимо для cоздание архива AnyKernel и файла `boot.img`
+> Это не повлияет на компиляцию ядра, но необходимо для создания архива AnyKernel и образа `boot.img`.
 
-## Сборка Image и Модулей Ядра
+## Сборка образа и модулей ядра
 
 ```bash
-BUILD_CONFIG=build.config.rmx3834 build/build.sh
+BUILD_CONFIG=common/build.config.rmx3834 build/build.sh
 ```
 
+> [!IMPORTANT]
+> При сборке ветки `ksu-next` может возникнуть ошибка определения хуков:
+> `KernelSU-Next: No hooks were defined, please integrate manual hooks in your kernel!.`
+> Чтобы это исправить, **вручную** удалите каталог сборки и запустите процесс с флагом `SKIP_MRPROPER=1`:
+>
+> ```bash
+> rm -rf out/
+> SKIP_MRPROPER=1 BUILD_CONFIG=common/build.config.rmx3834 build/build.sh
+> ```
+
 > [!NOTE]
-> После сборки, Image и Модули Ядра будут находиться в `out/android12-5.4/dist/`
+> По завершении сборки образ ядра и модули будут находиться в директории `out/android12-5.4/dist/`
 
 ## Создание архива AnyKernel
 
