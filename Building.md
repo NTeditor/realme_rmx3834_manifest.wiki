@@ -17,7 +17,7 @@ repo sync -j $(nproc)
 > [!TIP]
 > Replace `BRANCH` with one of the available branches:
 >
-> | Ветка      | Описание                                             |
+> | Branch     | Description                                          |
 > | ---------- | ---------------------------------------------------- |
 > | `main`     | Clean kernel, with build fixes                       |
 > | `ksu-next` | `main` branch, but with the latest tag KernelSU-Next |
