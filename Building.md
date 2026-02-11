@@ -38,7 +38,7 @@ BUILD_CONFIG=build.config.rmx3834 build/build.sh
 ```
 
 > [!NOTE]
-> After assembly, the image and kernel modules will be located in `out/android12-5.4/dist/`
+> Once the build is complete, the kernel image and modules can be found in `out/android12-5.4/dist/`
 
 ## Creating an AnyKernel archive
 
