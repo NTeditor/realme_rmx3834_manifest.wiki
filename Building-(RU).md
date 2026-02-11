@@ -38,8 +38,8 @@ BUILD_CONFIG=common/build.config.rmx3834 build/build.sh
 ```
 
 > [!IMPORTANT]
-> При сборке ветки `ksu-next` может возникнуть ошибка определения хуков:
-> `KernelSU-Next: No hooks were defined, please integrate manual hooks in your kernel!.`
+> При сборке ветки `ksu-next` может возникнуть ошибка определения хуков:  
+> `KernelSU-Next: No hooks were defined, please integrate manual hooks in your kernel!.`  
 > Чтобы это исправить, **вручную** удалите каталог сборки и запустите процесс с флагом `SKIP_MRPROPER=1`:
 >
 > ```bash
