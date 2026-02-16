@@ -67,13 +67,17 @@ BUILD_CONFIG=common/build.config.rmx3834 BUILD_CONFIG_FRAGMENTS="common/build.co
 ## Создание архива AnyKernel
 
 ```bash
-cd anykernel
-make
+make -C anykernel
 ```
+
+> [!NOTE]
+> Архив по умолчанию в `anykernel/UPDATE-AnyKernel3.zip`
 
 ## Создание boot.img
 
 ```bash
-cd magiskboot
-make STOCK_BOOT=путь/к/stock_boot.img
+make -C mkbootimg
 ```
+
+> [!NOTE]
+> Образ по умолчанию в `mkbootimg/new-boot.img`.
