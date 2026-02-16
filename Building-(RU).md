@@ -50,6 +50,20 @@ BUILD_CONFIG=common/build.config.rmx3834 build/build.sh
 > [!NOTE]
 > По завершении сборки образ ядра и модули будут находиться в директории `out/android12-5.4/dist/`
 
+### Фрагменты
+
+Для включения дополнительных опций используйте переменную `BUILD_CONFIG_FRAGMENTS`.
+
+- Доступные фрагменты:
+  - `common/build.config.tmpfs_xattr.fragment` - Включает CONFIG_TMPFS_XATTR.
+  - `common/build.config.xt_extra.fragment` - Включает сборку дополнительных модулей ядра для работы connbytes и ip_set.
+
+#### Пример использования
+
+```bash
+BUILD_CONFIG=common/build.config.rmx3834 BUILD_CONFIG_FRAGMENTS="common/build.config.tmpfs_xattr.fragment" build/build.sh
+```
+
 ## Создание архива AnyKernel
 
 ```bash
